@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
+import { TodoModule } from './todo/todo.module';
 
 @Module({
   imports: [
@@ -10,7 +11,7 @@ import { MongooseModule } from '@nestjs/mongoose';
     MongooseModule.forRoot(
       process.env.MONGO_CONNECTION || 'mongodb://localhost:27017/todoapp',
     ),
-    MongooseModule,
+    TodoModule,
   ],
   controllers: [AppController],
   providers: [AppService],
